@@ -1,358 +1,231 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Elite Building</title>
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<style>
-
-*{
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
-}
-
-body{
-    margin:0;
-    background:#f8f8f8;
-    color:#222;
-}
-
-
-/* HERO */
-
-.hero{
-
-    height:100vh;
-    background:
-    linear-gradient(
-    rgba(0,0,0,.55),
-    rgba(0,0,0,.55)
-    ),
-    url("building.jpg");
-
-    background-size:cover;
-    background-position:center;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    color:white;
-
-}
-
-
-.hero h1{
-
-    font-size:65px;
-    margin:0;
-
-}
-
-
-.hero p{
-
-    font-size:22px;
-    max-width:700px;
-
-}
-
-
-.btn{
-
-    display:inline-block;
-    margin-top:25px;
-    padding:15px 35px;
-    background:#d89b2b;
-    color:white;
-    text-decoration:none;
-    border-radius:5px;
-
-}
-
-
-
-/* SECTIONS */
-
-section{
-
-    padding:70px 10%;
-
-}
-
-
-.title{
-
-    text-align:center;
-    font-size:40px;
-    margin-bottom:40px;
-
-}
-
-
-/* SERVICES */
-
-.services{
-
-    display:grid;
-    grid-template-columns:
-    repeat(auto-fit,minmax(250px,1fr));
-
-    gap:30px;
-
-}
-
-
-.card{
-
-    background:white;
-    padding:35px;
-    border-radius:15px;
-    text-align:center;
-    box-shadow:
-    0 10px 30px rgba(0,0,0,.08);
-
-}
-
-
-.card h3{
-
-    font-size:25px;
-
-}
-
-
-
-/* ABOUT */
-
-.about{
-
-    background:#111;
-    color:white;
-    text-align:center;
-
-}
-
-
-.about p{
-
-    max-width:800px;
-    margin:auto;
-    line-height:1.7;
-
-}
-
-
-/* PROJECTS */
-
-.projects{
-
-    display:grid;
-    grid-template-columns:
-    repeat(auto-fit,minmax(280px,1fr));
-
-    gap:25px;
-
-}
-
-
-.project{
-
-    height:250px;
-    background:#ddd;
-    border-radius:15px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:25px;
-
-}
-
-
-
-/* FOOTER */
-
-footer{
-
-    background:#000;
-    color:white;
-    text-align:center;
-    padding:30px;
-
-}
-
-
-</style>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Elilist — hosting and cloud infrastructure for Elite Robust Ontology projects.">
+  <title>Elilist — ERO Hosting Infrastructure</title>
+  <style>
+    :root {
+      --bg:#080d18; --panel:#101a2b; --panel2:#0c1422; --line:rgba(148,177,220,.16);
+      --text:#edf5ff; --muted:#91a3bd; --blue:#39a8ff; --cyan:#35e0ee;
+      --green:#4ce0a0; --purple:#8c7bff; --shadow:0 24px 70px rgba(0,0,0,.32);
+      --radius:22px; --max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 80% -10%,rgba(37,119,210,.19),transparent 36%),radial-gradient(ellipse at 0% 35%,rgba(35,210,221,.08),transparent 32%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px;font-size:21px}
+    .brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#43baff,#3159d8);box-shadow:0 7px 25px #238de955;color:white;font-size:19px}
+    .brand small{display:block;font-size:10px;line-height:1.1;color:var(--muted);font-weight:600;letter-spacing:1.7px;text-transform:uppercase}
+    .navlinks{display:flex;gap:30px;align-items:center;color:#b5c4d9;font-size:13px;font-weight:650}
+    .navlinks a:hover{color:white}
+    .nav-actions{display:flex;align-items:center;gap:12px}
+    .btn{border:1px solid var(--line);border-radius:12px;padding:11px 17px;color:var(--text);font-size:13px;font-weight:750;background:rgba(255,255,255,.035);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s}
+    .btn:hover{transform:translateY(-2px);border-color:#48baff88;background:#17263b}
+    .btn.primary{border:0;background:linear-gradient(100deg,#2189ed,#28c8e4);color:#04111e;box-shadow:0 9px 28px #168de833}
+    .menu-btn{display:none}
+    .hero{padding:88px 0 70px;display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #3aaaff42;background:#10243a;border-radius:99px;padding:7px 12px;color:#9edcff;font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    h1{font-size:clamp(43px,6vw,70px);line-height:1.02;letter-spacing:-3.3px;margin:22px 0 20px}
+    .gradient{background:linear-gradient(95deg,#57baff 5%,#45e0ed 60%,#a6a2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:570px;color:var(--muted);font-size:16px;line-height:1.8;margin:0}
+    .hero-actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+    .hero-note{display:flex;align-items:center;gap:10px;color:#8295af;font-size:11px;margin-top:24px}
+    .hero-note strong{color:#c5d7ee}
+    .visual{min-height:410px;position:relative;display:grid;place-items:center}
+    .orb{position:absolute;width:310px;height:310px;border-radius:50%;background:#087fd31b;filter:blur(35px)}
+    .server-card{position:relative;width:min(100%,440px);padding:25px;border:1px solid #3d9de94d;border-radius:24px;background:linear-gradient(145deg,rgba(20,42,68,.95),rgba(9,18,32,.96));box-shadow:0 0 0 8px #1a83d00a,var(--shadow);transform:perspective(900px) rotateY(-7deg) rotateX(3deg)}
+    .server-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--line)}
+    .server-head strong{font-size:13px;letter-spacing:.8px}
+    .live{font-size:10px;color:var(--green);display:flex;align-items:center;gap:7px}
+    .server-unit{display:flex;align-items:center;gap:14px;padding:17px 13px;margin-top:12px;border:1px solid #6a9dc322;border-radius:13px;background:#0b1728}
+    .server-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#1467b9,#163c72);display:grid;place-items:center;color:#80d5ff;font-size:20px}
+    .server-info{flex:1}.server-info b{font-size:12px;display:block}.server-info span{font-size:10px;color:var(--muted)}
+    .bars{display:flex;gap:3px;align-items:end;height:23px}.bars i{width:4px;border-radius:4px;background:var(--cyan);opacity:.8}
+    .bars i:nth-child(1){height:35%}.bars i:nth-child(2){height:65%}.bars i:nth-child(3){height:48%}.bars i:nth-child(4){height:90%}.bars i:nth-child(5){height:72%}.bars i:nth-child(6){height:100%}.bars i:nth-child(7){height:60%}
+    .server-foot{display:flex;justify-content:space-between;margin-top:20px;color:#8fa6c2;font-size:10px}
+    .float-tag{position:absolute;border:1px solid #3aaaff55;background:#0d2035;padding:10px 13px;border-radius:12px;font-size:11px;font-weight:750;box-shadow:0 10px 35px #0007}
+    .tag-one{top:25px;right:-7px;color:#9de5ff}.tag-two{bottom:25px;left:-20px;color:#8df0c0}
+    section{padding:72px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}
+    .kicker{color:#54c9f5;text-transform:uppercase;letter-spacing:1.8px;font-size:10px;font-weight:850}
+    h2{font-size:clamp(27px,4vw,39px);letter-spacing:-1.4px;line-height:1.15;margin:9px 0}
+    .section-head p{max-width:440px;color:var(--muted);font-size:13px;margin:0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:linear-gradient(145deg,rgba(17,29,47,.92),rgba(11,19,32,.94));border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.2s}
+    .card:hover{transform:translateY(-4px);border-color:#3caef455}
+    .icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#123050;color:#68caff;font-size:21px;margin-bottom:18px}
+    .card h3{font-size:16px;margin:0 0 8px}.card p{font-size:12px;color:var(--muted);margin:0;line-height:1.8}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{padding:22px;border-radius:18px;background:#0e1929;border:1px solid var(--line)}
+    .project-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .project-logo{width:39px;height:39px;border-radius:12px;background:#172c46;display:grid;place-items:center;color:#75caff;font-weight:900}
+    .pill{font-size:9px;font-weight:800;letter-spacing:.6px;padding:5px 8px;border-radius:99px;background:#12352f;color:#6be6b0}
+    .project h3{font-size:14px;margin:0 0 5px}.project p{font-size:11px;color:var(--muted);margin:0 0 15px}
+    .project-foot{padding-top:13px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#91a4bf;font-size:10px}
+    .notice{border:1px dashed #4a89bb66;border-radius:12px;padding:12px 15px;color:#9db2cb;font-size:11px;margin-top:18px}
+    .architecture{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+    .architecture .card{padding:28px}
+    .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .flow span{padding:9px 12px;border:1px solid #3b8dc34a;background:#10243a;border-radius:10px;font-size:10px;color:#c7e9ff;font-weight:750}
+    .flow i{font-style:normal;color:#4dbcf4}
+    .security-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+    .security-list li{font-size:12px;color:#b4c4d9;display:flex;gap:10px;align-items:center}
+    .check{color:var(--green);font-weight:900}
+    .cta{padding:35px;border-radius:25px;border:1px solid #319be955;background:radial-gradient(ellipse at 90% 10%,#1c75b944,transparent 45%),linear-gradient(120deg,#10243a,#0d1728);display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .cta p{margin:8px 0 0;color:var(--muted);font-size:12px}
+    footer{margin-top:70px;border-top:1px solid var(--line);padding:28px 0 35px;color:#8193ad;font-size:11px}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .footer-links{display:flex;gap:20px;flex-wrap:wrap}
+    .footer-links a:hover{color:white}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:25px;padding-top:65px}.visual{min-height:360px}.grid,.projects{grid-template-columns:repeat(2,1fr)}.navlinks{gap:16px}}
+    @media(max-width:620px){
+      .wrap{width:min(100% - 30px,var(--max))}.nav{height:68px}.menu-btn{display:inline-flex}.nav-actions .btn.primary{display:none}
+      .navlinks{display:none;position:absolute;z-index:10;top:68px;left:0;right:0;padding:18px 22px;background:#0c1626;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}
+      .navlinks.open{display:flex}.navlinks a{padding:7px 0}
+      h1{letter-spacing:-2px}.hero{padding:54px 0 40px}.visual{min-height:330px}
+      .server-card{padding:17px;transform:none}.tag-one{right:0}.tag-two{left:0}
+      section{padding:52px 0}.section-head{display:block}.section-head p{margin-top:10px}
+      .grid,.projects,.architecture{grid-template-columns:1fr}.cta{padding:25px;align-items:flex-start;flex-direction:column}
+      .footer-row{align-items:flex-start;flex-direction:column}
+    }
+  </style>
 </head>
-
-
 <body>
-
-
-<div class="hero">
-
-<div>
-
-<h1>
-Elite Building
-</h1>
-
-<p>
-Creating modern spaces through quality construction,
-innovative designs, and reliable building solutions.
-</p>
-
-
-<a class="btn" href="#">
-Start Your Project
-</a>
-
-
-</div>
-
-</div>
-
-
-
-
-<section>
-
-<h2 class="title">
-Our Services
-</h2>
-
-
-<div class="services">
-
-
-<div class="card">
-
-<h3>
-🏢 Construction
-</h3>
-
-<p>
-Residential and commercial buildings built with precision.
-</p>
-
-</div>
-
-
-
-<div class="card">
-
-<h3>
-🏠 Architecture
-</h3>
-
-<p>
-Modern designs that combine beauty and functionality.
-</p>
-
-</div>
-
-
-
-<div class="card">
-
-<h3>
-🔨 Renovation
-</h3>
-
-<p>
-Transforming existing spaces into modern environments.
-</p>
-
-</div>
-
-
-
-<div class="card">
-
-<h3>
-📐 Consultation
-</h3>
-
-<p>
-Professional planning and project management.
-</p>
-
-</div>
-
-
-</div>
-
-
-</section>
-
-
-
-
-<section class="about">
-
-<h2 class="title">
-About Elite Building
-</h2>
-
-<p>
-
-Elite Building delivers high-quality construction solutions
-for individuals, businesses, and organizations.
-We focus on strong foundations, modern designs,
-and projects built to last.
-
-</p>
-
-</section>
-
-
-
-
-<section>
-
-<h2 class="title">
-Featured Projects
-</h2>
-
-
-<div class="projects">
-
-
-<div class="project">
-Modern Homes
-</div>
-
-
-<div class="project">
-Office Buildings
-</div>
-
-
-<div class="project">
-Commercial Spaces
-</div>
-
-
-</div>
-
-
-</section>
-
-
-
-
-<footer>
-
-Elite Building © 2026
-
-<br>
-
-Building Excellence. Creating Futures.
-
-</footer>
-
-
+  <header class="wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Elilist home">
+        <span class="brand-mark">E</span>
+        <span>elilist<small>by elite robust ontology</small></span>
+      </a>
+      <div class="navlinks" id="navlinks">
+        <a href="#services">Infrastructure</a>
+        <a href="#projects">Projects</a>
+        <a href="#security">Security</a>
+        <a href="#about">About Elilist</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn primary" href="mailto:eliterobustontology@gmail.com?subject=Elilist%20Hosting%20Enquiry">Contact ERO ↗</a>
+        <button class="btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navlinks">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> ERO hosting infrastructure</div>
+        <h1>Build it.<br><span class="gradient">Deploy it.</span><br>Keep it online.</h1>
+        <p>Elilist is the hosting and deployment platform created for Elite Robust Ontology projects. A central home for the applications, websites, APIs and digital services powering the ERO ecosystem.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#projects">Explore ERO projects <span>→</span></a>
+          <a class="btn" href="#services">Explore infrastructure</a>
+        </div>
+        <div class="hero-note"><span class="dot"></span><span><strong>Built for ERO.</strong> Designed to grow with every project.</span></div>
+      </div>
+      <div class="visual" aria-label="Illustration of hosting servers">
+        <div class="orb"></div>
+        <div class="server-card">
+          <div class="server-head"><strong>ELILIST / INFRASTRUCTURE</strong><span class="live"><span class="dot"></span> PLATFORM CONCEPT</span></div>
+          <div class="server-unit"><div class="server-icon">▤</div><div class="server-info"><b>Application hosting</b><span>Web apps · Software · Services</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="server-unit"><div class="server-icon">⌘</div><div class="server-info"><b>Backend services</b><span>APIs · Data connections · Runtime</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="server-unit"><div class="server-icon">◈</div><div class="server-info"><b>Deployment layer</b><span>Build · Release · Manage</span></div><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="server-foot"><span>ELITE ROBUST ONTOLOGY</span><span>ELILIST CORE</span></div>
+        </div>
+        <div class="float-tag tag-one">◇ Scalable infrastructure</div>
+        <div class="float-tag tag-two">✓ ERO project ecosystem</div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Infrastructure</div><h2>One platform. Many possibilities.</h2></div><p>Elilist is envisioned as the infrastructure layer supporting the full lifecycle of ERO software products.</p></div>
+        <div class="grid">
+          <article class="card"><div class="icon">⌘</div><h3>Application Hosting</h3><p>A home for ERO web applications, dashboards, portals and browser-based software.</p></article>
+          <article class="card"><div class="icon">▤</div><h3>Backend & APIs</h3><p>Host the services that connect applications, process requests and deliver data.</p></article>
+          <article class="card"><div class="icon">◈</div><h3>Project Deployment</h3><p>Organise project releases, environments and deployment workflows in one place.</p></article>
+          <article class="card"><div class="icon">▦</div><h3>Data & Storage</h3><p>A foundation for project data, application assets, backups and managed storage.</p></article>
+          <article class="card"><div class="icon">⌁</div><h3>Domain & Connectivity</h3><p>Connect project domains, services and application endpoints as the platform grows.</p></article>
+          <article class="card"><div class="icon">◉</div><h3>Monitoring</h3><p>Plan for service health checks, usage visibility, logs and operational alerts.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">ERO ecosystem</div><h2>Projects with a place to run.</h2></div><p>Elilist is intended to bring ERO's growing collection of digital products under one hosting identity.</p></div>
+        <div class="projects">
+          <article class="project"><div class="project-top"><div class="project-logo">E</div><span class="pill">ERO PRODUCT</span></div><h3>Elite Robust Ontology</h3><p>Company platform and digital services.</p><div class="project-foot"><span>Website / Platform</span><span>ERO</span></div></article>
+          <article class="project"><div class="project-top"><div class="project-logo">C</div><span class="pill">ERO PRODUCT</span></div><h3>Cinefy</h3><p>Entertainment application project.</p><div class="project-foot"><span>Application</span><span>ERO</span></div></article>
+          <article class="project"><div class="project-top"><div class="project-logo">S</div><span class="pill">ERO PRODUCT</span></div><h3>Socialite</h3><p>Social connection and content platform concept.</p><div class="project-foot"><span>Application</span><span>ERO</span></div></article>
+          <article class="project"><div class="project-top"><div class="project-logo">N</div><span class="pill">ERO PRODUCT</span></div><h3>Niber Music</h3><p>Digital music platform project.</p><div class="project-foot"><span>Application</span><span>ERO</span></div></article>
+          <article class="project"><div class="project-top"><div class="project-logo">T</div><span class="pill">ERO PRODUCT</span></div><h3>Tracky</h3><p>Productivity and tracking software project.</p><div class="project-foot"><span>Application</span><span>ERO</span></div></article>
+          <article class="project"><div class="project-top"><div class="project-logo">+</div><span class="pill">FUTURE PROJECTS</span></div><h3>What comes next?</h3><p>New ERO software products can join the ecosystem.</p><div class="project-foot"><span>Expandable</span><span>ERO</span></div></article>
+        </div>
+        <div class="notice">Project names are examples from the ERO ecosystem. This page is a front-end concept; it does not currently deploy or host these projects.</div>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Trust by design</div><h2>Infrastructure with security in mind.</h2></div><p>Security should be part of the platform architecture, not an afterthought.</p></div>
+        <div class="architecture">
+          <article class="card">
+            <div class="icon">⬡</div><h3>Elilist hosting architecture</h3><p>A clear separation between the hosting layer, backend services and the applications that depend on them.</p>
+            <div class="flow"><span>ERO PROJECTS</span><i>→</i><span>ELILIST</span><i>→</i><span>RUNTIME</span><i>→</i><span>USERS</span></div>
+          </article>
+          <article class="card">
+            <div class="icon">♢</div><h3>Security foundations to implement</h3>
+            <ul class="security-list">
+              <li><span class="check">✓</span> HTTPS and encrypted connections</li>
+              <li><span class="check">✓</span> Strong authentication and role-based access</li>
+              <li><span class="check">✓</span> Secrets management and protected environment variables</li>
+              <li><span class="check">✓</span> Isolated project environments</li>
+              <li><span class="check">✓</span> Automated backups and recovery testing</li>
+              <li><span class="check">✓</span> Logs, monitoring and security updates</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="cta">
+          <div><div class="kicker">A platform by ERO</div><h2>Engineered for the ERO ecosystem.</h2><p>Elilist — a dedicated hosting identity for the software and services built by Elite Robust Ontology.</p></div>
+          <a class="btn primary" href="mailto:eliterobustontology@gmail.com?subject=Elilist%20Platform">Contact the ERO team ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div><strong style="color:#dcecff">ELILIST</strong> <span>by Elite Robust Ontology</span><br><span>© <span id="year"></span> Elite Robust Ontology. All rights reserved.</span></div>
+      <div class="footer-links"><a href="#home">Back to top ↑</a><a href="https://eliterobustontology.github.io/" target="_blank" rel="noopener">ERO Website ↗</a><a href="mailto:eliterobustontology@gmail.com">Email ERO</a></div>
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.getElementById("menuBtn");
+    const navigation = document.getElementById("navlinks");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "✕" : "☰";
+    });
+    navigation.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navigation.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.textContent = "☰";
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
